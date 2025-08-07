@@ -1,0 +1,23 @@
+/* Remove scrollbars globally */
+html,
+body {
+  overflow: hidden;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+#root {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.content-overlay {
+  position: relative;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.content-overlay>* {
+  pointer-events: auto;
+}
