@@ -1,6 +1,8 @@
-@import "tailwindcss";
-
-/* Set Roboto as default font */
-body {
-    font-family: 'Roboto', sans-serif;
+html,
+body,
+#root {
+    overflow: hidden;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
 }

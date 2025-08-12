@@ -35,11 +35,12 @@ const ContentContainer: React.FC<ContentContainerProps> = ({ activeSection }) =>
 
     return (
         <div className="flex items-center justify-center h-full w-full pointer-events-none max-[600px]:p-2 ">
-            <div className="bg-black/10 backdrop-blur-lg rounded-lg min-[600px]:aspect-square min-[600px]:w-[576px] overflow-hidden max-[300px]:w-full min-[300px]:max-[600px]:h-full aspect-9/16 relative">
+            <div className="backdrop-blur-(--my-backdrop-blur) rounded-lg min-[600px]:aspect-square min-[600px]:w-[576px] max-[300px]:w-full min-[300px]:max-[600px]:h-full aspect-9/16 relative">
                 {/* Main content */}
                 <div className="h-full w-full">
                     {renderContent(activeSection)}
                 </div>
+
             </div>
         </div>
     );

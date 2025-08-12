@@ -10,8 +10,12 @@ import { FaBook } from "react-icons/fa6";
 import { FaPhoneAlt } from "react-icons/fa";
 import { SlBadge } from "react-icons/sl";
 import { GiPartyPopper } from "react-icons/gi";
+import { changeTheme, configs, changeConfigs } from './util';
 
 function App() {
+  changeTheme(localStorage.getItem("theme") || "dark");
+  changeConfigs(localStorage.getItem("configs") == null ? configs : JSON.parse(localStorage.getItem("configs") || ""));
+
   const navItems = [
     { name: 'Home', icon: <FaHome className='h-full w-full' /> },
     { name: 'Projects', icon: <GrProjects className='h-full w-full' /> },
@@ -21,24 +25,42 @@ function App() {
     { name: 'Contact', icon: <FaPhoneAlt className='h-full w-full' /> },
     { name: 'fun', icon: <GiPartyPopper className='h-full w-full' /> }
   ];
-  const [activeSection, setActiveSection] = useState('Home');
+  const [activeSection, setActiveSection] = useState<typeof navItems[number]['name']>('Home');
 
   const handleChangeSection = (item: string) => {
+    if (document.startViewTransition && configs.ViewTransition) {
+      document.startViewTransition(() => setActiveSection(item));
+      return;
+    }
     setActiveSection(item);
   }
 
+  const navigateToSection = (direction: 'next' | 'prev') => {
+    const currentIndex = navItems.findIndex(item => item.name === activeSection);
+    let newIndex;
+
+    if (direction === 'next') {
+      newIndex = currentIndex < navItems.length - 1 ? currentIndex + 1 : 0;
+    } else {
+      newIndex = currentIndex > 0 ? currentIndex - 1 : navItems.length - 1;
+    }
+    handleChangeSection(navItems[newIndex].name);
+  }
+
+
+
   return (
-    <div className="flex flex-col-reverse md:flex-row h-full max-[600px]:h-lvh bg-black text-white overflow-hidden max-[600px]:pb-20">
+    <div className="main-div flex flex-col-reverse md:flex-row h-full max-[600px]:h-lvh bg-bg text-text overflow-hidden max-[600px]:pb-20">
       {/* Sidebar */}
-      <Navbar navItems={navItems} activeSection={activeSection} handleChangeSection={handleChangeSection} />
+      <Navbar navItems={navItems} activeSection={activeSection} handleChangeSection={handleChangeSection} navigateToSection={navigateToSection} />
 
       {/* Main Content */}
       <div className="flex-1 md:min-w-2xl relative overflow-hidden">
-        <div className="relative h-full">
-          <div className="max-[600px]:hidden contents">
-            <GridBackground />
-          </div>
-          <ContentContainer activeSection={activeSection} />
+        <div className="relative top-0 m-auto w-full h-full">
+          <GridBackground />
+          <ContentContainer
+            activeSection={activeSection}
+          />
         </div>
       </div>
     </div>

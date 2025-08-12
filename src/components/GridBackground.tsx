@@ -45,14 +45,11 @@ const GridBackground: React.FC = () => {
     if (window.innerWidth < 600) return <></>;
     return (
         <div
-            className="absolute inset-0 pointer-events-none overflow-hidden"
+            className="absolute inset-0 pointer-events-none overflow-hidden grid-background"
             style={{
-                backgroundImage: `
-          linear-gradient(rgba(255, 255, 255, ${gridOpacity}) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255, 255, 255, ${gridOpacity}) 1px, transparent 1px)
-        `,
-                backgroundSize: `${cellSize}px ${cellSize}px`
-            }}
+                '--grid-opacity': gridOpacity,
+                '--cell-size': `${cellSize}px`
+            } as React.CSSProperties}
         >
             <div
                 className="grid pointer-events-auto w-full h-full"
@@ -64,7 +61,7 @@ const GridBackground: React.FC = () => {
                 {cells.map((i) => (
                     <div
                         key={i}
-                        className="bg-transparent hover:bg-white/20 transition-colors duration-1800 ease-out hover:duration-300"
+                        className="bg-transparent hover:bg-grid-cell-hover transition-colors duration-1800 ease-out hover:duration-300"
                         style={{
                             '--tw-bg-opacity': hoverOpacity
                         } as React.CSSProperties}

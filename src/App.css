@@ -1,23 +1,210 @@
-/* Remove scrollbars globally */
-html,
-body {
-  overflow: hidden;
-  height: 100vh;
-  margin: 0;
-  padding: 0;
+@import "tailwindcss";
+
+:root {
+  --font-dark: "Mozilla Headline", sans-serif;
+  --font-light: "Mozilla Headline", sans-serif;
+  --font-retro: "Roboto Slab";
 }
 
-#root {
-  height: 100vh;
-  overflow: hidden;
+[data-theme="light"] {
+  --font-class: "Mozilla Headline", sans-serif;
+  --grid-opacity: 1;
+
+  --primary: 96 165 250;
+  --bg: rgb(245, 245, 247);
+
+  --text: rgb(29, 29, 31);
+  --border: rgb(30, 41, 57);
+
+  --nav-text: rgba(16, 16, 16, 0.904);
+  --nav-text-hover: rgb(0, 0, 0);
+  --nav-bg-hover: rgba(162, 162, 162, 0.271);
+  --nav-bg: rgba(255, 255, 255, 0);
+  --nav-bg-selected: rgba(162, 162, 162, 0.559);
+
+  --download-btn-bg: rgb(2, 13, 32);
+  --download-btn-text: rgb(255, 255, 255);
+  --download-btn-bg-hover: rgb(1, 7, 18);
+  --download-btn-text-hover: rgb(1, 7, 18);
+
+  --grid-cell-hover: rgba(0, 0, 0, 0.3);
+
+  --tile: #fff;
+  --tile-shadow: 2px 4px 12px rgba(0, 0, 0, 0.08);
+  --section-blur: 0px;
+
+  --tech-tag: rgb(210, 210, 210, 0.3);
+
+  --contact-c0: oklch(27.9% 0.041 260.031);
+  --contact-c1: rgb(28, 57, 142);
+  --contact-c2: rgb(0, 79, 59);
+  --contact-c3: rgb(89, 22, 139);
+  --contact-item-hover: rgb(254, 254, 254);
+
+  --pill-bg: rgba(210, 210, 210, 0.112);
+  --pill-text: rgb(43, 146, 255);
+
+  --current-badge-bg: rgba(34, 197, 94, 0.15);
+  --current-badge-text: rgb(34, 197, 94);
+
+  /* Rounded styling */
+  --rounded-tile: 0.5rem;
+  --rounded-element: 0.5rem;
+  --rounded-full: 9999px;
+
+  .grid-background {
+    background-image:
+      linear-gradient(rgba(0, 0, 0, var(--grid-opacity)) 1px, rgba(255, 255, 255, var(--grid-opacity)) 1px),
+      linear-gradient(90deg, rgba(0, 0, 0, var(--grid-opacity)) 1px, rgba(255, 255, 255, var(--grid-opacity)) 1px);
+    background-size: var(--cell-size) var(--cell-size);
+
+  }
 }
 
-.content-overlay {
-  position: relative;
-  pointer-events: none;
-  z-index: 1;
+[data-theme="dark"] {
+  --font-class: "Mozilla Headline", sans-serif;
+  --grid-opacity: 0.1;
+
+  --primary: 96 165 250;
+  --bg: rgb(0, 0, 0);
+  --text: rgb(255, 255, 255);
+  --border: rgb(30, 41, 57);
+
+  --nav-text: rgb(224, 224, 224);
+  --nav-text-hover: rgb(255, 255, 255);
+  --nav-bg-hover: rgb(8, 8, 8);
+  --nav-bg: rgb(0, 0, 0);
+  --nav-bg-selected: rgb(13, 13, 13);
+
+  --download-btn-bg: rgb(255, 255, 255);
+  --download-btn-text: rgb(0, 0, 0);
+  --download-btn-bg-hover: rgb(229, 231, 235);
+  --download-btn-text-hover: rgb(229, 231, 235);
+
+  --grid-cell-hover: rgba(255, 255, 255, 0.2);
+
+  --tile: rgba(255, 255, 255, 0.1);
+  --tile-shadow: 2px 4px 12px rgba(0, 0, 0, 0.08);
+  --section-blur: 16px;
+
+  --tech-tag: rgba(255, 255, 255, 0.1);
+
+  --contact-c0: oklch(86.9% 0.022 252.894);
+  --contact-c1: rgb(142, 197, 255);
+  --contact-c2: rgb(218, 178, 255);
+  --contact-c3: rgb(94, 233, 181);
+  --contact-item-hover: rgb(255, 255, 255, 0.12);
+
+
+  --pill-bg: rgba(43, 127, 255, 0.1);
+  --pill-text: rgb(142, 197, 255);
+
+  --current-badge-bg: rgba(94, 233, 181, 0.2);
+  --current-badge-text: rgb(94, 233, 181);
+
+  /* Rounded styling */
+  --rounded-tile: 0.5rem;
+  --rounded-element: 0.5rem;
+  --rounded-full: 9999px;
+
+  .grid-background {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, var(--grid-opacity)) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, var(--grid-opacity)) 1px, transparent 1px);
+    background-size: var(--cell-size) var(--cell-size);
+
+  }
 }
 
-.content-overlay>* {
-  pointer-events: auto;
+[data-theme="retro"] {
+  --font-class: "Roboto Slab";
+  --grid-opacity: 0.3;
+
+  --primary: 205 133 63;
+  --bg: rgb(222, 184, 135);
+  --text: rgb(101, 67, 33);
+  --border: rgb(139, 69, 19);
+
+  --nav-text: rgb(101, 67, 33);
+  --nav-text-hover: rgb(139, 69, 19);
+  --nav-bg-hover: rgba(245, 245, 220, 0.8);
+  --nav-bg: transparent;
+  --nav-bg-selected: rgba(245, 245, 220, 0.8);
+
+  --download-btn-bg: rgb(178, 34, 34);
+  --download-btn-text: rgb(255, 255, 255);
+  --download-btn-bg-hover: rgb(139, 0, 0);
+  --download-btn-text-hover: rgb(255, 255, 255);
+
+  --grid-cell-hover: rgba(205, 133, 63, 0.4);
+
+  --tile: rgb(254, 246, 240);
+  --tile-shadow: 4px 4px 0px rgba(101, 67, 33, 0.8);
+  --section-blur: 0px;
+
+  --tech-tag: rgba(205, 133, 63, 0.3);
+
+  --contact-c0: rgb(178, 34, 34);
+  --contact-c1: rgb(205, 133, 63);
+  --contact-c2: rgb(72, 61, 139);
+  --contact-c3: rgb(46, 139, 87);
+  --contact-item-hover: rgb(250, 234, 223);
+
+  --pill-bg: rgba(72, 61, 139, 0.15);
+  --pill-text: rgb(72, 61, 139);
+
+  --current-badge-bg: rgba(46, 139, 87, 0.2);
+  --current-badge-text: rgb(46, 139, 87);
+
+  /* Rounded styling - no rounding for retro theme */
+  --rounded-tile: 0;
+  --rounded-element: 0;
+  --rounded-full: 0;
+
+  .grid-background {
+    background-image:
+      linear-gradient(rgba(139, 69, 19, var(--grid-opacity)) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(139, 69, 19, var(--grid-opacity)) 1px, transparent 1px);
+    background-size: var(--cell-size) var(--cell-size);
+  }
+}
+
+@theme static {
+  --color-bg: var(--bg);
+  --color-text: var(--text);
+
+  --color-nav-text: var(--nav-text);
+  --color-nav-bg: var(--nav-bg);
+  --color-nav-text-hover: var(--nav-text-hover);
+  --color-nav-bg-hover: var(--nav-bg-hover);
+  --color-nav-bg-selected: var(--nav-bg-selected);
+
+  --color-download-btn-bg: var(--download-btn-bg);
+  --color-download-btn-text: var(--download-btn-text);
+  --color-download-btn-bg-hover: var(--download-btn-bg-hover);
+  --color-download-btn-text-hover: var(--download-btn-text-hover);
+
+  --color-grid-cell-hover: var(--grid-cell-hover);
+  --tile: var(--tile);
+  --color-tile: var(--tile);
+  --border-tile: border-[var(--tile)];
+  --tile-shadow: var(2px_4px_12px_rgba(0, 0, 0, 0.08));
+  --my-backdrop-blur: var(--section-blur);
+  --color-tech-tag: var(--tech-tag);
+
+  --color-contact-c0: var(--contact-c0);
+  --color-contact-c1: var(--contact-c1);
+  --color-contact-c2: var(--contact-c2);
+  --color-contact-c3: var(--contact-c3);
+
+  --color-pill-bg: var(--pill-bg);
+  --color-pill-text: var(--pill-text);
+
+  --rounded-tile: var(--rounded-tile);
+  --rounded-element: var(--rounded-element);
+  --rounded-full: var(--rounded-full);
+}
+
+.main-div {
+  font-family: var(--font-class);
 }
