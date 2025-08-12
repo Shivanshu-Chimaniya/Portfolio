@@ -1,9 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import { changeTheme } from "../../util";
+import React, { useState } from 'react';
+import { changeConfigs, changeTheme, configs } from "../../util";
 import SectionContainer from '../containers/SectionContainer';
 import Tile from '../containers/Tile';
 import PlaceHolder from '../parts/PlaceHolder';
-import { configs, changeConfigs } from '../../util';
 
 const Home: React.FC = ({ }) => {
     const [isViewTransitionsEnabled, setIsViewTransitionsEnabled] = useState(configs.ViewTransition);
