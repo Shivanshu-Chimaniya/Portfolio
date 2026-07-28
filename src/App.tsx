@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import './App.css';
 import ContentContainer from './components/ContentContainer';
-import GridBackground from './components/GridBackground';
 import Navbar from './components/sections/Navbar';
 import { FaHome } from "react-icons/fa";
 import { GrProjects } from "react-icons/gr";
@@ -57,7 +56,7 @@ function App() {
       {/* Main Content */}
       <div className="flex-1 md:min-w-2xl relative overflow-hidden">
         <div className="relative top-0 m-auto w-full h-full">
-          <GridBackground />
+          {/* <GridBackground /> */}
           <ContentContainer
             activeSection={activeSection}
           />

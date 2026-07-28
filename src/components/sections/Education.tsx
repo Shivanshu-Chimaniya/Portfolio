@@ -3,7 +3,6 @@ import { myInfo } from '../../assets/data';
 import SectionContainer from '../containers/SectionContainer';
 import Tile from '../containers/Tile';
 import EducationItem from '../parts/EducationItem';
-import PlaceHolder from '../parts/PlaceHolder';
 import CertificateItem from '../parts/CertificateItem';
 import {code} from '../../assets/data';
 
