@@ -23,7 +23,7 @@ const Projects: React.FC = () => {
 
     return (
         <SectionContainer>
-            <Tile size="w-2/3 h-full max-[600px]:w-9/9 max-[600px]:h-13/16" pos="top-0 right-0" classes="flex flex-col">
+            <Tile size="w-2/3 h-full max-[600px]:w-9/9 max-[600px]:h-13/16" pos="top-0 right-0" classes="flex flex-col" id={"1"}>
                 <div className="flex items-center gap-3 mb-4">
                     <span className="text-2xl max-[600px]:text-xl size-8 flex items-center justify-center">{currentProject.icon}</span>
                     <h2 className="text-2xl  font-bold max-[600px]:text-xl">{currentProject.title}</h2>
@@ -73,7 +73,8 @@ const Projects: React.FC = () => {
                     }
                 </div>
             </Tile>
-            <Tile size="w-1/3 h-full max-[600px]:w-9/9 max-[600px]:h-3/16" pos="top-0 left-0 max-[600px]:top-13/16" padding="p-0">
+
+            <Tile size="w-1/3 h-full max-[600px]:w-9/9 max-[600px]:h-3/16" pos="top-0 left-0 max-[600px]:top-13/16" padding="p-0"  id={"2"}>
                 <div className="overflow-hidden h-full p-6 flex gap-4 flex-col max-[600px]:flex-row flex-wrap max-[600px]:justify-evenly max-[600px]:p-2 max-[600px]:gap-0">
                     {myInfo.projects.map((project, index) => (
                         <ProjectNavButton

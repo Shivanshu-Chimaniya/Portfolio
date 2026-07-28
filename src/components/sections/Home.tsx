@@ -8,12 +8,12 @@ import Tile from '../containers/Tile';
 const Home: React.FC = () => {
     return (
         <SectionContainer>
-            <Tile pos="top-0 left-0" size="w-2/3 h-1/3 max-[600px]:w-5/9 max-[600px]:h-5/16">
+            <Tile pos="top-0 left-0" size="w-2/3 h-1/3 max-[600px]:w-5/9 max-[600px]:h-5/16" id={"1"}>
                 <h1 className="text-4xl font-bold">Hi, I'm {myInfo.firstName}</h1>
                 <h3 className="text-3xl mt-2 font-semibold opacity-25">{myInfo.title}</h3>
             </Tile>
 
-            <Tile pos="top-0 right-0 max-[600px]:top-4/16 max-[600px]:right-0" size="w-1/3 h-2/3 max-[600px]:w-4/9 max-[600px]:h-8/16">
+            <Tile pos="top-0 right-0 max-[600px]:top-4/16 max-[600px]:right-0" size="w-1/3 h-2/3 max-[600px]:w-4/9 max-[600px]:h-8/16"  id={"2"}>
                 <h1 className="text-2xl pt-0 font-bold">Tech Stack</h1>
                 <div className='flex flex-wrap justify-between mt-1 ps-1'>
                     {myInfo.skills.map((skill) => (
@@ -29,12 +29,12 @@ const Home: React.FC = () => {
                 </div>
             </Tile>
 
-            <Tile pos="bottom-0 left-0 max-[600px]:bottom-4/16 max-[600px]:left-0" size="w-1/3 h-2/3 max-[600px]:w-5/9 max-[600px]:h-7/16">
+            <Tile pos="bottom-0 left-0 max-[600px]:bottom-4/16 max-[600px]:left-0" size="w-1/3 h-2/3 max-[600px]:w-5/9 max-[600px]:h-7/16"  id={"3"}>
                 <h3 className="text-md">I'm a Computer Science student and a full stack developer with a passion for building clean web applications and tackling complex problems through competitive programming.</h3>
 
             </Tile>
 
-            <Tile pos="top-1/3 left-1/3 max-[600px]:top-0 max-[600px]:left-5/9" size="w-1/3 h-1/3 max-[600px]:w-4/9 max-[600px]:h-4/16" padding='p-0'>
+            <Tile pos="top-1/3 left-1/3 max-[600px]:top-0 max-[600px]:left-5/9" size="w-1/3 h-1/3 max-[600px]:w-4/9 max-[600px]:h-4/16" padding='p-0'  id={"4"}>
                 <img
                     src={myInfo.pfp.url}
                     alt={myInfo.pfp.alt}

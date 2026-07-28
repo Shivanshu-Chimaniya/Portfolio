@@ -1,0 +1,92 @@
+body {
+  background: #0b0b0b;
+  color: white;
+  font-family: system-ui, sans-serif;
+}
+
+.scene {
+  position: relative;
+  height: 75vh;
+  margin-top: 2rem;
+}
+
+/* ---------- HEADLINE ---------- */
+
+.headline {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 3rem;
+  font-weight: 600;
+  view-transition-name: headline;
+}
+
+.state-one .headline { top: 60%; }
+.state-two .headline { top: 30%; }
+
+/* ---------- TILES ---------- */
+
+.tile {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  font-weight: 500;
+  border-radius: 24px;
+  color: #fff;
+}
+
+/* Colors + transition identities */
+.t1 {
+  background: #ff6b6b;
+  view-transition-name: tile-1;
+}
+
+.t2 {
+  background: #4dabf7;
+  view-transition-name: tile-2;
+}
+
+.t3 {
+  background: #51cf66;
+  view-transition-name: tile-3;
+}
+
+/* ---------- STATE ONE ---------- */
+
+.state-one .t1 {
+  width: 160px;
+  height: 160px;
+  top: 20%;
+  left: 15%;
+}
+
+.state-one .t2 {
+  width: 160px;
+  height: 160px;
+  top: 55%;
+  left: 35%;
+}
+
+.state-one .t3 {
+  width: 160px;
+  height: 160px;
+  top: 25%;
+  right: 20%;
+}
+
+/* ---------- STATE TWO ---------- */
+
+.state-two .t1 {
+  width: 240px;
+  height: 240px;
+  top: 40%;
+  left: 20%;
+}
+
+.state-two .t2 {
+  width: 240px;
+  height: 240px;
+  top: 40%;
+  right: 20%;
+}
