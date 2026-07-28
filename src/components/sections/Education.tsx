@@ -3,8 +3,8 @@ import { myInfo } from '../../assets/data';
 import SectionContainer from '../containers/SectionContainer';
 import Tile from '../containers/Tile';
 import EducationItem from '../parts/EducationItem';
+import PlaceHolder from '../parts/PlaceHolder';
 import CertificateItem from '../parts/CertificateItem';
-import {code} from '../../assets/data';
 
 const Education: React.FC = () => {
     return (
@@ -19,11 +19,7 @@ const Education: React.FC = () => {
             </Tile>
 
             <Tile size="w-1/3 h-6/10 max-[600px]:w-9/9 max-[600px]:h-7/32" pos="top-0 right-0 max-[600px]:top-8/16">
-                <pre>
-                    <code>
-                        {code.code}
-                    </code>
-                </pre>
+                <PlaceHolder />
             </Tile>
 
             <div className="absolute bottom-0 right-0 w-full h-4/10 max-[600px]:h-9/32 grid grid-cols-2">

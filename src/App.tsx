@@ -10,6 +10,7 @@ import { FaPhoneAlt } from "react-icons/fa";
 import { SlBadge } from "react-icons/sl";
 import { GiPartyPopper } from "react-icons/gi";
 import { changeTheme, configs, changeConfigs } from './util';
+import GridBackground from './components/GridBackground';
 
 function App() {
   changeTheme(localStorage.getItem("theme") || "dark");
@@ -56,7 +57,7 @@ function App() {
       {/* Main Content */}
       <div className="flex-1 md:min-w-2xl relative overflow-hidden">
         <div className="relative top-0 m-auto w-full h-full">
-          {/* <GridBackground /> */}
+          <GridBackground />
           <ContentContainer
             activeSection={activeSection}
           />
